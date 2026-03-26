@@ -1,0 +1,5 @@
+{
+  "env_name": "MiniHack-Boxoban-Medium-v0",
+  "max_steps": 10000,
+  "seed": 42
+}

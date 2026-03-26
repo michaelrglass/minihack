@@ -87,6 +87,24 @@ The simplest way to install MiniHack is through [pypi](https://pypi.org/project/
 pip install minihack
 ```
 
+## My Installation
+I edited setup.py to specify 1.1.0 for NLE.
+```bash
+uv venv --python 3.10
+source .venv/bin/activate
+
+sudo apt-get update
+sudo apt-get install -y \
+  build-essential cmake \
+  flex bison \
+  libbz2-dev \
+  autoconf libtool pkg-config
+
+uv pip install -e ".[dev]"
+```
+
+TODO: see https://docs.astral.sh/uv/guides/integration/docker/ for how to get a docker image with uv installed
+
 ### Extending MiniHack
 
 If you wish to extend MiniHack, please install the package as follows:

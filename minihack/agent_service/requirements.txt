@@ -1,0 +1,17 @@
+# MiniHack Agent Service Requirements
+
+# Core dependencies
+minihack>=0.1.0
+gymnasium>=0.26.0
+
+# Service dependencies
+fastapi>=0.104.0
+uvicorn>=0.24.0
+pydantic>=2.0.0
+
+# CLI dependencies
+typer>=0.9.0
+rich>=13.0.0
+
+# HTTP client
+requests>=2.31.0

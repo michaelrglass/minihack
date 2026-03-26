@@ -1,0 +1,5 @@
+"""MiniHack Agent Service - Client/Server interface for AI agents."""
+
+__version__ = "0.1.0"
+
+# Made with Bob

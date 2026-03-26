@@ -43,7 +43,7 @@ install_requires = [
     "importlib-resources",
 ]
 if not os.getenv("READTHEDOCS"):
-    install_requires.append("nle")
+    install_requires.append("nle==1.1.0")
 
 extras_deps = {
     "dev": [
