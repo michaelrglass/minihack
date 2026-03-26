@@ -19,14 +19,15 @@ class MiniGridHack(MiniHackNavigation):
         except ModuleNotFoundError:
             raise ModuleNotFoundError(
                 "To use MiniGrid-based environments, please install"
-                " minigrid: pip3 install minigrid"
+                " minigrid: pip3 install minigrid==3.0.0"
             )
 
         height, width = TERMINAL_SHAPE
         height -= 3  # adjust for topline -1 and bottomlines -2
         width -= 4  # adjust for left -2 and right -2 borders
+        # mrglass: Not sure how this ever worked; every version of minigrid I tried chokes on the width and height being passed
         self.minigrid_env = gym.make(
-            kwargs.pop("env_name"), width=width, height=height
+            kwargs.pop("env_name") #, width=width, height=height
         )
         self.num_mon = kwargs.pop("num_mon", 0)
         self.num_trap = kwargs.pop("num_trap", 0)
