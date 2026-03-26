@@ -60,6 +60,7 @@ docker build -t minihack-agent -f minihack/agent_service/Dockerfile .
 ### Run Container
 
 ```bash
+docker container prune -f
 docker run -it --name minihack-session minihack-agent bash
 ```
 

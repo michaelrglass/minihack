@@ -1,24 +1,4 @@
-FROM python:3.10-slim
-
-# Install system dependencies
-RUN apt-get update && apt-get install -y \
-    build-essential \
-    cmake \
-    git \
-    wget \
-    && rm -rf /var/lib/apt/lists/*
-
-# Install Python packages
-RUN pip install --no-cache-dir \
-    minihack \
-    fastapi \
-    uvicorn \
-    typer \
-    rich \
-    requests
-
-# Download Boxoban levels for MiniHack-Boxoban environments
-RUN python -m minihack.scripts.download_boxoban_levels
+FROM ghcr.io/michaelrglass/minihack:1.0
 
 # Create secure reward directory
 RUN mkdir -p /var/minihack/rewards && \
