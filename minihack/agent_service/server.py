@@ -167,10 +167,14 @@ def start_game():
             render_mode="ansi",
             max_episode_steps=max_steps,
         )
+        print(type(state.env))
 
         # Use Gymnasium's reset with seed parameter (new API)
         if seed is not None:
-            obs, info = state.env.reset(seed=seed)
+            try:
+                obs, info = state.env.reset(seed=seed)
+            except Exception:
+                obs, info = state.env.reset()
         else:
             obs, info = state.env.reset()
         state.started = True
@@ -198,6 +202,9 @@ def start_game():
             available_actions=actions,
         )
     except Exception as e:
+        import traceback
+        error_details = f"{str(e)}\n\nTraceback:\n{traceback.format_exc()}"
+        print(error_details)
         raise HTTPException(status_code=500, detail=str(e))
 
 
@@ -255,6 +262,9 @@ def take_action(request: ActionRequest):
         )
 
     except Exception as e:
+        import traceback
+        error_details = f"{str(e)}\n\nTraceback:\n{traceback.format_exc()}"
+        print(error_details)
         raise HTTPException(status_code=500, detail=str(e))
 
 
